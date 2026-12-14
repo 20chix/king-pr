@@ -2,8 +2,8 @@ name: Publish Maven package
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
 
 permissions: {}
 
@@ -26,15 +26,13 @@ jobs:
           server-username: GITHUB_ACTOR
           server-password: GITHUB_TOKEN
 
-      - name: Check tag matches Maven version
+      - name: Set a unique version for this main build
         shell: bash
         run: |
-          tag_version="${GITHUB_REF_NAME#v}"
-          pom_version="$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("pom.xml").getroot().findtext("{http://maven.apache.org/POM/4.0.0}version"))')"
-          if [[ "$tag_version" != "$pom_version" ]]; then
-            echo "Tag v${tag_version} does not match pom.xml version ${pom_version}."
-            exit 1
-          fi
+          base_version="$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("pom.xml").getroot().findtext("{http://maven.apache.org/POM/4.0.0}version"))')"
+          mvn --batch-mode org.codehaus.mojo:versions-maven-plugin:2.18.0:set \
+            -DnewVersion="${base_version}-main.${GITHUB_RUN_NUMBER}" \
+            -DgenerateBackupPoms=false
 
       - name: Publish package
         run: mvn --batch-mode deploy

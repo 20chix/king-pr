@@ -60,7 +60,7 @@ The script creates `target/macos-<timestamp>/King PR.app` with its own Java runt
 
 ## Publishing the Maven package
 
-After pushing this repository to GitHub, update the Maven version in `pom.xml`, commit the change, and push a matching version tag such as `v0.1.0`. The **Publish Maven package** workflow deploys the artifact to that repository's GitHub Packages Maven registry. It runs the Maven build and tests before publishing and checks that the tag matches the version in `pom.xml`.
+Every push to `main`, including merge commits, triggers the **Publish Maven package** workflow. It runs the Maven build and tests, then publishes to this repository's GitHub Packages Maven registry with a unique version such as `0.1.0-main.42` based on the version in `pom.xml` and the Actions run number.
 
 This Maven package is for Java/Maven consumers; it is not the downloadable macOS app. GitHub requires a classic personal access token to install Maven packages, including public ones. For a no-token app download, publish the signed `.dmg` or `.zip` as an asset on a GitHub Release instead.
 
