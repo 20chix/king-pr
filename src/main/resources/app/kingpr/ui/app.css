@@ -1,0 +1,23 @@
+/* Light mode uses JavaFX's standard Modena styling. */
+.table-row-cell:filled:selected .hyperlink,
+.table-row-cell:filled:selected .hyperlink:hover,
+.table-row-cell:filled:selected .hyperlink:visited,
+.tree-table-row-cell:filled:selected .hyperlink,
+.tree-table-row-cell:filled:selected .hyperlink:hover,
+.tree-table-row-cell:filled:selected .hyperlink:visited {
+    -fx-text-fill: -fx-text-background-color;
+    -fx-underline: true;
+}
+
+/* Small layout adjustments for the command tool window; controls retain their native light style. */
+.commands-toolbar { -fx-padding: 5 8; -fx-alignment: center-left; }
+.commands-footer { -fx-padding: 0 8; }
+.commands-minimise-icon, .commands-toggle-icon { -fx-stroke: -fx-text-base-color; }
+.link-icon { -fx-fill: -fx-text-base-color; }
+.setup-command { -fx-font-family: monospace; -fx-padding: 10; }
+.preferences-category > .title > .text { -fx-font-weight: bold; }
+
+/* Retain semantic status colors in the default light theme. */
+.connection-warning { -fx-background-color: #fee2e2; -fx-text-fill: #991b1b; -fx-font-weight: bold; }
+.usage-warning { -fx-background-color: #fef3c7; -fx-text-fill: #92400e; }
+.usage-critical { -fx-background-color: #fee2e2; -fx-text-fill: #991b1b; }

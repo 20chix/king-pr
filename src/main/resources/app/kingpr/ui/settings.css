@@ -1,0 +1,14 @@
+/* Settings layout; colors come from the active application theme. */
+.preferences-sidebar { -fx-pref-width: 230px; -fx-padding: 12 8; }
+.preferences-caption { -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 6 8 8 8; }
+.preferences-sidebar > .vbox { -fx-padding: 4 0 0 0; }
+.preferences-navigation { -fx-alignment: center-left; -fx-padding: 6 8 6 22; }
+.preferences-content { -fx-padding: 14 20; -fx-max-width: 850px; }
+.preferences-title { -fx-font-size: 16px; -fx-font-weight: bold; }
+.preferences-description, .preferences-hint { -fx-font-size: 11px; }
+.preferences-scroll, .preferences-scroll > .viewport { -fx-padding: 0; }
+.preferences-field { -fx-padding: 4 0; }
+.preferences-field-title { -fx-font-weight: bold; -fx-font-size: 12px; }
+.preferences-footer { -fx-padding: 8 12; }
+.preferences-status { -fx-font-size: 11px; }
+.preferences-diagnostics .text-area { -fx-font-family: "Monaco"; -fx-font-size: 11px; }
