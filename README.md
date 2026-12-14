@@ -1,16 +1,34 @@
 # King PR
 
-King PR is a desktop command center focused on GitHub pull requests and GitHub Actions failures, with a configurable AI assistant to explain what needs attention. Built with Java 21 and JavaFX.
+King PR is a desktop app for GitHub pull requests and GitHub Actions failures, with a configurable AI assistant to explain what needs attention. It is built with Java 21 and JavaFX.
 
-## Run
+## Run from source
 
-Install Java 21+, Maven, and the [GitHub CLI](https://cli.github.com/). Sign in with `gh auth login`, then run:
+There is no packaged release yet. Clone the source from GitHub:
 
 ```sh
-mvn javafx:run
+git clone https://github.com/20chix/king-pr.git
+cd king-pr
 ```
 
-Choose repositories with **Repositories…**. The GitHub view summarizes open PRs, review and merge state, checks, Dependabot activity, and the latest main branch run. Select a repository to inspect its pull requests and Actions history. Active runs refresh automatically.
+Then run King PR from that source checkout:
+
+1. Install a Java 21 JDK, [Apache Maven](https://maven.apache.org/install.html), and the [GitHub CLI](https://cli.github.com/).
+2. Open a terminal in the `king-pr` project folder and sign in to GitHub:
+
+   ```sh
+   gh auth login
+   ```
+
+3. Start the app:
+
+   ```sh
+   mvn javafx:run
+   ```
+
+The first screen opens the GitHub workspace. Choose **Repositories…** to pick repositories your GitHub account can access. Select one to see its pull requests and Actions runs. Active runs refresh automatically.
+
+The GitHub features only need Java, Maven, the GitHub CLI, and a `gh` login. To use **Ask …**, install and sign in to one supported AI CLI—Copilot, Claude, Codex, or Gemini—then select it under **Settings → Connections… → AI tools** and check its executable path.
 
 ## GitHub and AI settings
 
@@ -30,6 +48,22 @@ Prompt templates are editable through **Settings → AI prompts…** and stored 
 
 **View → Commands** toggles the command panel; its checkmark shows whether it is visible. The **Commands** tool-window tab at the bottom left also toggles it. The command panel records recent GitHub and AI CLI commands with timing and output.
 
+## Downloading a macOS app
+
+No installer is published yet. On macOS, the easiest local option is to build the app once and open it from Finder. From the project folder run:
+
+```sh
+SKIP_TESTS=true ./scripts/package-macos.sh
+```
+
+The script creates `target/macos-<timestamp>/King PR.app` with its own Java runtime and icon. Double-click **King PR.app** in that folder to start the app; you do not need to run Maven again. The GitHub CLI and an AI CLI (if you want AI features) must still be installed separately. The app bundle is unsigned, so it is currently for local use; public distribution needs a signed and notarized build. When public releases are available, this section should link to the GitHub Releases download page.
+
+## Publishing the Maven package
+
+After pushing this repository to GitHub, update the Maven version in `pom.xml`, commit the change, and push a matching version tag such as `v0.1.0`. The **Publish Maven package** workflow deploys the artifact to that repository's GitHub Packages Maven registry. It runs the Maven build and tests before publishing and checks that the tag matches the version in `pom.xml`.
+
+This Maven package is for Java/Maven consumers; it is not the downloadable macOS app. GitHub requires a classic personal access token to install Maven packages, including public ones. For a no-token app download, publish the signed `.dmg` or `.zip` as an asset on a GitHub Release instead.
+
 ## Development
 
 ```sh
@@ -40,5 +74,3 @@ mvn -Pe2e test
 The headless JavaFX suite exercises the GitHub workspace, settings, streamed AI output, prompts and startup using fake service responses. See [the QA coverage matrix](qa/feature-test-matrix.md).
 
 Code is under `src/main/java/app/kingpr`. Existing `~/.buildmon` preferences and sessions migrate to `~/.king-pr` at first launch when the new data folder does not exist.
-
-On macOS, `./scripts/package-macos.sh` creates `target/macos-<timestamp>/King PR.app`, including its own Java runtime and icon. The bundle is unsigned; signing and notarization are needed for public macOS distribution.

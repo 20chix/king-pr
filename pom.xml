@@ -68,6 +68,13 @@
       </plugin>
     </plugins>
   </build>
+  <distributionManagement>
+    <repository>
+      <id>github</id>
+      <name>GitHub Packages</name>
+      <url>https://maven.pkg.github.com/${env.GITHUB_REPOSITORY}</url>
+    </repository>
+  </distributionManagement>
   <profiles>
     <profile>
       <id>e2e</id>
@@ -118,19 +125,6 @@
           </plugin>
         </plugins>
       </build>
-    </profile>
-    <profile>
-      <id>macos</id>
-      <activation><os><family>mac</family></os></activation>
-      <build><plugins><plugin>
-        <groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId>
-        <configuration><options>
-          <option>-Xdock:name=King PR</option>
-          <option>-Dapple.awt.application.name=King PR</option>
-          <option>-Dcom.apple.mrj.application.apple.menu.about.name=King PR</option>
-          <option>-Xdock:icon=${project.basedir}/src/main/resources/app/kingpr/ui/icon-512.png</option>
-        </options></configuration>
-      </plugin></plugins></build>
     </profile>
   </profiles>
 </project>
