@@ -2,6 +2,8 @@
 
 King PR is a desktop app for GitHub pull requests and GitHub Actions failures, with a configurable AI assistant to explain what needs attention. It is built with Java 21 and JavaFX.
 
+![King PR desktop application](screenshots/king-pr.png)
+
 ## Run from source
 
 There is no packaged release yet. Clone the source from GitHub:
