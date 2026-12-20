@@ -20,13 +20,37 @@ Review workflow runs by repository, inspect their status, and ask your selected 
 
 ## Features
 
-- **Repository overview:** compare open, ready, behind, blocked, conflicted, and Dependabot pull requests across repositories.
-- **Pull request review:** see review decisions and checks, then open a PR in GitHub or ask your assistant about its changes.
-- **Actions triage:** browse workflow runs and bring failed run details and logs into an assistant conversation.
-- **Streaming AI help:** ask about a repository, pull request, or Actions failure; responses arrive as the assistant writes them, and follow-ups keep the conversation context.
-- **Configurable connections:** test your GitHub CLI and choose and test the AI CLI you already use.
-- **Command history:** inspect the GitHub and AI commands King PR has run, with status and timing.
-- **Light and dark appearance:** choose the theme in Settings.
+### GitHub workspace
+
+- Track repositories available to your GitHub CLI account, or filter the list to an organisation.
+- Compare open pull requests and counts for ready, behind, blocked, conflicted, and Dependabot updates.
+- See each repository’s latest main branch workflow result.
+- Review pull request title, author, age, state, review decision, and check results.
+- Open repositories, pull requests, and workflow runs in GitHub.
+- Rebase a pull request branch from its row when GitHub allows the update.
+- Browse recent GitHub Actions runs by repository, with an option to show only main branch runs.
+- Refresh repository and pull request data; active workflow runs are polled for updates.
+
+### AI assistant
+
+- Choose Copilot, Claude, Codex, or Gemini through the provider’s local CLI.
+- Ask about a repository, pull request, or workflow run, including failed Actions logs.
+- Watch answers stream into the AI assistant tab; ask follow-up questions in the same conversation or stop a running request.
+- Reopen saved conversations and edit or reset the repository, pull request, and run prompt templates.
+
+### Settings and command history
+
+- Configure the GitHub CLI executable, hostname, organisation filter, and optional CLI config directory.
+- Test GitHub connectivity and test whether the selected AI CLI runs.
+- Apply or save settings, and switch between light and dark appearance.
+- Show or hide the command panel and inspect recent GitHub and AI commands, their status, timing, and output.
+- Keep preferences, prompt templates, and conversations in the local `~/.king-pr/` directory.
+
+### Build and distribution
+
+- Run the desktop app from source with Java 21 and Maven.
+- Build a self-contained macOS app bundle with the included packaging script.
+- Publish the Maven artifact to GitHub Packages on pushes to `main`.
 
 To try the workspace with sample data, select the public [backend](https://github.com/20chix/king-pr-backend), [frontend](https://github.com/20chix/king-pr-frontend), [API](https://github.com/20chix/king-pr-api), [ingestors](https://github.com/20chix/king-pr-ingestors), [docs](https://github.com/20chix/king-pr-docs), [worker](https://github.com/20chix/king-pr-worker), or [infrastructure](https://github.com/20chix/king-pr-infra) demo repository. Each has a sample pull request and a passing Demo CI workflow.
 
