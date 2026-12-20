@@ -1,12 +1,38 @@
 # King PR
 
-King PR is a desktop app for GitHub pull requests and GitHub Actions failures, with a configurable AI assistant to explain what needs attention. It is built with Java 21 and JavaFX.
+King PR is a desktop command center for reviewing GitHub pull requests and investigating GitHub Actions failures. It brings repository health, pull requests, CI runs, command history, and your chosen AI coding assistant into one workspace.
 
-![King PR desktop application](screenshots/king-pr.png)
+Built with Java 21 and JavaFX. GitHub access uses the GitHub CLI (`gh`), and the AI assistant can use Copilot, Claude, Codex, or Gemini.
+
+## Screenshots
+
+### Pull request workspace
+
+The repository table summarizes open PRs, review readiness, merge state, Dependabot activity, and the latest main branch run. Select a repository to see its pull requests and checks.
+
+![King PR workspace with demo repositories and pull requests](screenshots/king-pr-workspace.png)
+
+### GitHub Actions
+
+Review workflow runs by repository, inspect their status, and ask your selected assistant to help investigate a failure.
+
+![King PR Actions tab with sample CI runs](screenshots/king-pr-actions.png)
+
+## Features
+
+- **Repository overview:** compare open, ready, behind, blocked, conflicted, and Dependabot pull requests across repositories.
+- **Pull request review:** see review decisions and checks, then open a PR in GitHub or ask your assistant about its changes.
+- **Actions triage:** browse workflow runs and bring failed run details and logs into an assistant conversation.
+- **Streaming AI help:** ask about a repository, pull request, or Actions failure; responses arrive as the assistant writes them, and follow-ups keep the conversation context.
+- **Configurable connections:** test your GitHub CLI and choose and test the AI CLI you already use.
+- **Command history:** inspect the GitHub and AI commands King PR has run, with status and timing.
+- **Light and dark appearance:** choose the theme in Settings.
+
+To try the workspace with sample data, select the public [backend](https://github.com/20chix/king-pr-backend), [frontend](https://github.com/20chix/king-pr-frontend), [API](https://github.com/20chix/king-pr-api), [ingestors](https://github.com/20chix/king-pr-ingestors), [docs](https://github.com/20chix/king-pr-docs), [worker](https://github.com/20chix/king-pr-worker), or [infrastructure](https://github.com/20chix/king-pr-infra) demo repository. Each has a sample pull request and a passing Demo CI workflow.
 
 ## Run from source
 
-There is no packaged release yet. Clone the source from GitHub:
+There is no desktop installer yet. Clone the source from GitHub:
 
 ```sh
 git clone https://github.com/20chix/king-pr.git
@@ -28,7 +54,7 @@ Then run King PR from that source checkout:
    mvn javafx:run
    ```
 
-The first screen opens the GitHub workspace. Choose **Repositories…** to pick repositories your GitHub account can access. Select one to see its pull requests and Actions runs. Active runs refresh automatically.
+The first screen opens the GitHub workspace. Choose **Repositories…** to pick repositories your GitHub account can access. Select one to see its pull requests and Actions runs. King PR refreshes the workspace and keeps active run status up to date.
 
 The GitHub features only need Java, Maven, the GitHub CLI, and a `gh` login. To use **Ask …**, install and sign in to one supported AI CLI—Copilot, Claude, Codex, or Gemini—then select it under **Settings → Connections… → AI tools** and check its executable path.
 
@@ -41,6 +67,8 @@ Open **Settings → Connections…** from the macOS menu bar or application menu
 - **Appearance:** choose Light or Dark. Apply saves settings and keeps the page open; OK saves and returns to the workspace.
 
 King PR gathers GitHub evidence before asking your assistant: repository summaries and recent runs, PR details, reviews, checks and diffs, or failed Actions logs. Responses stream into the AI assistant tab. Evidence can include private repository content; it is sent to the provider you selected. Provider subscriptions and usage charges are separate from King PR. Follow-ups retain the conversation context, and **Stop** cancels a running provider process.
+
+King PR does not store GitHub or AI credentials. GitHub authentication stays in the GitHub CLI credential store, and each AI CLI manages its own sign-in. Only the evidence needed for your question is passed to the selected AI tool.
 
 Claude runs with built-in and MCP tools disabled. Gemini uses a generated deny-all tool policy. Copilot disables shell and write tools. Codex uses its read-only sandbox. Provider credentials, local CLI configuration, extensions and approval settings remain managed by each provider CLI.
 
@@ -76,3 +104,5 @@ mvn -Pe2e test
 The headless JavaFX suite exercises the GitHub workspace, settings, streamed AI output, prompts and startup using fake service responses. See [the QA coverage matrix](qa/feature-test-matrix.md).
 
 Code is under `src/main/java/app/kingpr`. Existing `~/.buildmon` preferences and sessions migrate to `~/.king-pr` at first launch when the new data folder does not exist.
+
+Bug reports and feature ideas are welcome through [GitHub Issues](https://github.com/20chix/king-pr/issues).
